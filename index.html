@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Beautifier</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Code Beautifier</h1>
+        <p>Paste code, choose a type, and format it instantly.</p>
+      </header>
+
+      <section class="controls" aria-label="Formatting controls">
+        <label for="codeType">Code type</label>
+        <select id="codeType">
+          <option value="auto">Auto detect</option>
+          <option value="javascript">JavaScript</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="json">JSON</option>
+        </select>
+
+        <label for="indentSize">Indent size</label>
+        <input id="indentSize" type="number" min="1" max="8" value="2" />
+
+        <button id="formatBtn" type="button">Beautify</button>
+        <button id="copyBtn" type="button">Copy Output</button>
+      </section>
+
+      <section class="editors">
+        <article>
+          <h2>Input</h2>
+          <textarea id="inputCode" spellcheck="false" placeholder="Paste your code here..."></textarea>
+        </article>
+        <article>
+          <h2>Output</h2>
+          <textarea id="outputCode" spellcheck="false" readonly placeholder="Formatted code will appear here."></textarea>
+        </article>
+      </section>
+
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-css.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.15.1/beautify-html.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
